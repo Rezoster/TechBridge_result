@@ -1,0 +1,6 @@
+@TechBridge_result_HostAddress = http://localhost:5114
+
+GET {{TechBridge_result_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Изменить вакансию</title>
+	
+	<style>
+body {
+    font-family: Arial;
+    background: #f4f6f9;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+.card {
+    width: 600px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px;
+    width: 100%;
+    border-radius: 8px;
+    border: none;
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+}
+
+#suggestions {
+    position: absolute;
+    background: white;
+    border: 1px solid #ddd;
+    width: 100%;
+    z-index: 10;
+}
+
+.skill-tag {
+    display: inline-block;
+    background: #e7f1ff;
+    padding: 6px 10px;
+    border-radius: 20px;
+    margin: 4px;
+}
+
+.msg { margin-top: 10px; min-height: 20px; }
+.error { color: red; }
+.success { color: green; }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+    <h2>Изменить вакансию</h2>
+
+    <input id="title" placeholder="Название вакансии">
+    <input id="city" placeholder="Город или адрес">
+
+    <textarea id="description" placeholder="Описание"></textarea>
+
+    <h3>Навыки</h3>
+
+    <div style="position:relative;">
+        <input id="skillInput" placeholder="Начни вводить..." oninput="searchSkills()">
+        <div id="suggestions"></div>
+    </div>
+
+    <div class="row">
+        <select id="skillCategory"></select>
+        <input type="number" id="skillLevel" min="1" max="5" value="1">
+        <input type="number" id="skillYears" min="0" value="0">
+    </div>
+
+    <label>
+        <input type="checkbox" id="isRequired"> Обязательный
+    </label>
+
+    <button onclick="addSkill()">Добавить навык</button>
+
+    <div id="skillsList" class="skills"></div>
+
+    <h3>Зарплата</h3>
+
+    <div class="row">
+        <input id="salaryFrom" type="number" placeholder="От">
+        <input id="salaryTo" type="number" placeholder="До">
+    </div>
+
+    <select id="currency">
+        <option value="0">BYN</option>
+        <option value="1">$</option>
+        <option value="2">₽</option>
+    </select>
+
+    <h3>Формат</h3>
+
+    <select id="workFormat">
+        <option value="0">Удалёнка</option>
+        <option value="1">Гибрид</option>
+        <option value="2">Офис</option>
+    </select>
+
+    <input id="address" placeholder="Адрес">
+
+    <h3>Тип занятости</h3>
+
+    <select id="employmentType">
+        <option value="0">Полный день</option>
+        <option value="1">Частичный</option>
+    </select>
+
+    <input id="hoursPerDay" type="number" placeholder="Часов в день">
+    <input type="time" id="startTime">
+
+    <button id="saveBtn" onclick="updateVacancy()">Сохранить</button>
+
+    <div id="msg" class="msg"></div>
+
+</div>
+
+</body>
+</html>

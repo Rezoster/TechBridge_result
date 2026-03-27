@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Создать мероприятие</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 400px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #007bff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .label {
+            font-size: 13px;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .success {
+            color: green;
+            margin-top: 10px;
+        }
+
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>Создать мероприятие</h2>
+
+        <input id="title" placeholder="Название">
+        <textarea id="desc" placeholder="Описание"></textarea>
+
+        <input id="location" placeholder="Место">
+        <input id="link" placeholder="Ссылка">
+
+        <div class="label">Дата и время</div>
+        <input type="datetime-local" id="start">
+
+        <div class="label">Длительность</div>
+        <div class="row">
+            <input id="hours" type="number" placeholder="Часы">
+            <input id="minutes" type="number" placeholder="Минуты">
+        </div>
+
+        <button id="submitBtn" onclick="createEventHandler()">Создать</button>
+
+        <div id="msg"></div>
+    </div>
+
+    <script src="/js/create-event.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Создать вакансию</title>
+
+    <style>
+		#suggestions {
+    position: absolute;
+    background: white;
+    border: 1px solid #ddd;
+    width: 100%;
+    z-index: 10;
+}		
+	
+	.msg {
+    min-height: 20px;
+}
+	
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .card {
+            width: 600px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        }
+
+        h2, h3 {
+            margin-top: 20px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            background: #007bff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .skills {
+            margin-top: 10px;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: #e7f1ff;
+            padding: 6px 10px;
+            border-radius: 20px;
+            margin: 4px;
+            font-size: 13px;
+        }
+
+        .skill-tag button {
+            margin-left: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        #suggestions div {
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        #suggestions div:hover {
+            background: #ddd;
+        }
+
+        .msg {
+            margin-top: 10px;
+        }
+
+        .error { color: red; }
+        .success { color: green; }
+
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>Создать вакансию</h2>
+
+    <input id="title" placeholder="Название вакансии">
+    <input id="city" placeholder="Город или адрес">
+
+    <h3>Навыки</h3>
+
+    <div style="position:relative;">
+    <input id="skillInput" placeholder="Начни вводить..." oninput="searchSkills()">
+    <div id="suggestions"></div>
+</div>
+
+    <div class="row">
+        <select id="skillCategory"></select>
+        <input type="number" id="skillLevel" min="1" max="5" value="1">
+        <input type="number" id="skillYears" min="0" value="0">
+    </div>
+
+    <label>
+        <input type="checkbox" id="isRequired"> Обязательный
+    </label>
+
+    <button onclick="addSkill()">Добавить навык</button>
+
+    <div id="skillsList" class="skills"></div>
+
+    <h3>Зарплата</h3>
+
+    <div class="row">
+        <input id="salaryFrom" type="number" placeholder="От">
+        <input id="salaryTo" type="number" placeholder="До">
+    </div>
+
+    <h3>Формат</h3>
+
+    <select id="workFormat">
+        <option value="0">Удалёнка</option>
+        <option value="1">Гибрид</option>
+        <option value="2">Офис</option>
+    </select>
+
+    <input id="address" placeholder="Адрес">
+
+    <h3>Тип занятости</h3>
+
+    <select id="employmentType">
+        <option value="0">Полный день</option>
+        <option value="1">Частичный</option>
+    </select>
+
+    <input id="hoursPerDay" type="number" placeholder="Часов в день">
+    <input type="time" id="startTime">
+
+    <button id="createBtn" onclick="createVacancy()">Создать вакансию</button>
+
+    <div id="msg" class="msg"></div>
+
+</div>
+
+<script src="/js/create-vacancy.js"></script>
+
+</body>
+</html>

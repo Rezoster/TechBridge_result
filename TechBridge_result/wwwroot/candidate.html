@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Личный кабинет кандидата</title>
+
+    <style>
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        #skillsList li {
+            background: #eef2ff;
+            margin: 5px 0;
+            padding: 8px 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2, h3 {
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+            button:hover {
+                background: #0056b3;
+            }
+
+        input, textarea, select {
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin: 5px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #chatBlock {
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 10px;
+            width: 400px;
+        }
+
+        .chat {
+            height: 350px;
+            overflow-y: auto;
+            background: #f9fafb;
+            padding: 10px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 10px 14px;
+            margin: 6px 0;
+            border-radius: 14px;
+            font-size: 14px;
+        }
+
+        .my {
+            align-self: flex-end;
+            background: #007bff;
+            color: white;
+        }
+
+        .other {
+            align-self: flex-start;
+            background: #e5e7eb;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+            .chat-input input {
+                flex: 1;
+            }
+    </style>
+
+</head>
+<body>
+
+
+
+    <div class="card">
+        <h2>Мой профиль</h2>
+
+        <textarea id="about" maxlength="1000"></textarea>
+        <button onclick="saveAbout()">Сохранить</button>
+    </div>
+    <div class="card">
+        <h3>Мои навыки</h3>
+
+        <input type="text" id="skillInput" oninput="searchSkills()" placeholder="Навык">
+        <div id="suggestions"></div>
+
+        <div style="display:flex; gap:10px;">
+            <select id="skillLevel">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+
+            <label>
+                <input type="checkbox" id="isLearning">
+                Изучаю
+            </label>
+        </div>
+
+        <button onclick="addSkill()">Добавить</button>
+
+        <ul id="skillsList"></ul>
+        <button onclick="saveSkills()">Сохранить навыки</button>
+    </div>
+
+    <div class="card">
+        <h3>Мои отклики</h3>
+        <div id="applications"></div>
+    </div>
+
+    <div id="chatBlock" style="display:none;">
+        <h3>Чат</h3>
+        <div id="chat"></div>
+
+        <div style="display:flex; gap:5px;">
+            <input id="messageInput" style="flex:1; padding:5px;" />
+            <button onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Избранные вакансии</h3>
+        <div id="favorites"></div>
+    </div>
+
+    <div class="card">
+        <h3>Избранные мероприятия</h3>
+        <div id="favEvents"></div>
+    </div>
+
+    <div class="card">
+        <h3>Телефон</h3>
+        <input id="phone" placeholder="+375-29-___-__-__">
+        <button onclick="savePhone()">Сохранить</button>
+    </div>
+
+    <script src="/js/candidate.js"></script>
+</body>
+</html>

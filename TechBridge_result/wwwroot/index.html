@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>TechBridge</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+
+    <style>
+        .logout-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+            .logout-btn:hover {
+                background: #dc2626;
+                transform: translateY(-1px);
+            }
+
+            .logout-btn:active {
+                transform: scale(0.98);
+            }
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 20px;
+        }
+
+        .company-section {
+            margin-top: 20px;
+        }
+
+        .company-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .company-card {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+            .company-card:hover {
+                transform: translateY(-2px);
+            }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            margin-top: 5px;
+            color: gray;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav button {
+            margin-right: 10px;
+        }
+
+        .actions button {
+            margin-left: 250px;
+        }
+
+        #map {
+            height: 500px;
+            transition: all 0.3s ease;
+        }
+
+            #map.fullscreen {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                z-index: 9999;
+            }
+
+        #map {
+            position: relative;
+        }
+
+        .skill-option {
+            padding: 5px;
+            cursor: pointer;
+        }
+
+            .skill-option:hover {
+                background: #eee;
+            }
+
+        .layout {
+            display: flex;
+            gap: 20px;
+        }
+
+        .left {
+            flex: 1;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .right {
+            width: 350px;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .skill.include {
+            background: #a5f3a5;
+            margin: 3px;
+            padding: 5px 10px;
+            border-radius: 10px;
+        }
+
+        .skill.exclude {
+            background: #fca5a5;
+            margin: 3px;
+            padding: 5px 10px;
+            border-radius: 10px;
+        }        
+
+        .vacancy-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.2s;
+        }
+
+            .vacancy-card:hover {
+                transform: translateY(-2px);
+            }
+
+            .vacancy-card h3 {
+                margin: 0;
+            }
+
+        .company {
+            color: #555;
+        }
+
+        .salary {
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        .meta {
+            font-size: 12px;
+            color: gray;
+            margin-top: 5px;
+        }
+
+        .actions {
+            margin-top: 10px;
+        }
+
+        button {
+            margin-top: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="login.html" class="logout-btn">Выход</a>
+        <h1>TechBridge</h1>
+
+        <div class="nav">
+            <button onclick="showVacancies()">💼 Вакансии</button>
+            <button onclick="showEvents()">📅 Мероприятия</button>
+        </div>
+
+        <div class="actions">
+            <button onclick="toggleNotifications()">🔔</button>
+            <button onclick="goToCandidate()">👤</button>
+        </div>
+    </div>
+    <h2>Статистика</h2>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-value" id="usersCount"></div>
+            <div class="stat-label">Кандидаты</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-value" id="companiesCount"></div>
+            <div class="stat-label">Компании</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-value" id="vacanciesCount"></div>
+            <div class="stat-label">Вакансии</div>
+        </div>
+
+    </div>
+
+    <div class="company-section">
+        <h3>Малые</h3>
+        <div id="smallCompanies" class="company-list"></div>
+    </div>
+
+    <div class="company-section">
+        <h3>Средние</h3>
+        <div id="mediumCompanies" class="company-list"></div>
+    </div>
+
+    <div class="company-section">
+        <h3>Крупные</h3>
+        <div id="largeCompanies" class="company-list"></div>
+    </div>
+
+    <div id="notifBox" style="
+    display:none;
+    position:fixed;
+    top:50px;
+    right:20px;
+    width:300px;
+    max-height:400px;
+    overflow:auto;
+    background:white;
+    border:1px solid #ccc;
+    padding:10px;
+    z-index:9999;
+"></div>
+
+    <div style="margin-bottom:15px;">
+        <button id="vacBtn" onclick="showVacancies()">💼 Вакансии</button>
+        <button id="eventBtn" onclick="showEvents()">📅 Мероприятия</button>
+    </div>
+
+
+    <h4>Сортировка</h4>
+
+    <select id="sortBy" onchange="applySort()">
+        <option value="">Нет</option>
+        <option value="date">По дате</option>
+        <option value="salary">По зарплате</option>
+        <option value="match">По совпадению</option>
+    </select>
+
+    <select id="sortOrder" onchange="applySort()">
+        <option value="desc">↓</option>
+        <option value="asc">↑</option>
+    </select>
+    <br>
+
+    <button onclick="openFilter()">⚙️ Фильтр</button>
+
+    <div id="filterModal" style="
+    display:none;
+    position:fixed;
+    top:10%;
+    left:50%;
+    transform:translateX(-50%);
+    background:white;
+    padding:20px;
+    border:1px solid #ccc;
+    z-index:9999;
+    width:300px;
+">
+        <h3>Фильтр</h3>
+
+        <h4>Зарплата</h4>
+        <input type="number" id="minSalary" placeholder="Минимальная зарплата"><br>
+        <input type="number" id="maxSalary" placeholder="Максимальная зарплата"><br>
+
+        <h4>Формат работы</h4>
+        <label><input type="checkbox" value="0" class="wf-include"> Удалённая работа</label><br>
+        <label><input type="checkbox" value="1" class="wf-include"> Работа в на месте</label><br>
+
+        <h4>Тип занятости</h4>
+        <label><input type="checkbox" value="0" class="emp-include"> Полная занятость</label><br>
+        <label><input type="checkbox" value="1" class="emp-include"> Частичная занятость</label><br>
+        <br>
+        <input type="text" id="skillSearch" placeholder="Введите навык...">
+
+        <div id="skillResults"></div>
+
+        <h4>Выбранные навыки:</h4>
+        <div id="selectedSkills"></div>
+
+        <br>
+        <button onclick="applyFilter()">Применить</button>
+        <button onclick="closeFilter()">Закрыть</button>
+    </div>
+
+    <button onclick="loadVacancies()">Загрузить вакансии</button>
+
+    <div class="layout">
+
+        <div class="left">
+            <ul id="list"></ul>
+            <div id="events" style="display:none;"></div>
+        </div>
+
+        <div class="right">
+            <div id="map"></div>
+        </div>
+
+    </div>
+
+    <button onclick="toggleMap()">Открыть карту</button>
+    <h2>Мероприятия</h2>
+    <button id="goCreateEvent" style="display:none;"
+            onclick="location.href='create-event.html'">
+        Создать мероприятие
+    </button>
+
+    <button id="createVacancy" onclick="goToCreateVacancy()" hidden>Создать вакансию</button>
+    <button id="candidateCabinet" onclick="goToCandidate()" hidden>
+        Личный кабинет
+    </button>
+    <button id="recruiterBtn" style="display:none;" onclick="goToRecruiter()">
+        Личный кабинет
+    </button>
+    <script src="/js/index.js"></script>
+</body>
+</html>

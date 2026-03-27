@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+	
+	<style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2, h3 {
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+            button:hover {
+                background: #0056b3;
+            }
+
+        input, textarea, select {
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin: 5px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .chat {
+            height: 350px;
+            overflow-y: auto;
+            background: #f9fafb;
+            padding: 10px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 10px 14px;
+            margin: 6px 0;
+            border-radius: 14px;
+            font-size: 14px;
+        }
+
+        .my {
+            align-self: flex-end;
+            background: #007bff;
+            color: white;
+        }
+
+        .other {
+            align-self: flex-start;
+            background: #e5e7eb;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+            .chat-input input {
+                flex: 1;
+            }
+</style>
+</head>
+<body>
+
+
+    <h2>Личный кабинет рекрутера</h2>
+
+    <div id="companyBlock"></div>
+
+    <input id="phone" placeholder="+123456789"><br>
+    <button onclick="savePhone()">Сохранить телефон</button>
+
+    <div class="card">
+        <h3>Мои вакансии</h3>
+        <ul id="vacancies"></ul>
+    </div>
+
+    <h3>Мои мероприятия</h3>
+    <div id="myEvents"></div>
+
+    <h3>Отклики</h3>
+    <div id="applications"></div>
+
+    <div id="chatBlock" style="display:none; margin-top:20px;">
+
+    <h3>Чат</h3>
+
+    <div id="chat" class="chat"></div>
+
+    <div class="chat-input">
+        <input id="messageInput" placeholder="Сообщение...">
+        <button onclick="sendMessage()">➤</button>
+    </div>
+
+</div>
+
+    <h3>Кандидаты</h3>
+    <div id="candidates"></div>
+
+    <script src="/js/recruiter.js"></script>
+</body>
+</html>

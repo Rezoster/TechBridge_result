@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Вход</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            width: 350px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .msg {
+            margin-top: 10px;
+            min-height: 20px;
+        }
+
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>Вход</h2>
+
+    <input id="fullName" placeholder="ФИО">
+    <input id="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Пароль">
+
+    <select id="role">
+        <option value="0">Кандидат</option>
+        <option value="1">Рекрутер</option>
+        <option value="2">Админ</option>
+    </select>
+
+    <input id="company" placeholder="Компания" style="display:none;">
+
+    <button id="loginBtn" onclick="login()">Войти</button>
+    <button id="registerBtn" onclick="register()">Регистрация</button>
+
+    <div id="msg" class="msg"></div>
+
+</div>
+
+<script src="/js/login.js"></script>
+
+</body>
+</html>
